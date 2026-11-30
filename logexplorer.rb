@@ -5,21 +5,21 @@
 class Logexplorer < Formula
   desc "Log Explorer"
   homepage "https://stackgen.com/"
-  version "1.76.0"
+  version "1.77.0"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/logexplorer/v1.76.0/grafana-logexplorer-app_1.76.0_darwin_amd64.tar.gz"
-      sha256 "0e38245aece369f0922e73228a84d29a0b3645a4e273f96baa864a8495ee0a3d"
+      url "https://releases.stackgen.com/binaries/logexplorer/v1.77.0/grafana-logexplorer-app_1.77.0_darwin_amd64.tar.gz"
+      sha256 "91163ef57aa74922aaa53ede95976779b34ec174afeeb40d284d6e122eedea51"
 
       define_method(:install) do
         bin.install "logexplorer"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/logexplorer/v1.76.0/grafana-logexplorer-app_1.76.0_darwin_arm64.tar.gz"
-      sha256 "d7e356637ced0ecbdf1f23861308c6946be19fc61d980e9db104fbb40847aea8"
+      url "https://releases.stackgen.com/binaries/logexplorer/v1.77.0/grafana-logexplorer-app_1.77.0_darwin_arm64.tar.gz"
+      sha256 "ac001d7b7210fc98bf4ef9bd210c96737204fa81234a0455f57e07d33fb55055"
 
       define_method(:install) do
         bin.install "logexplorer"
@@ -29,15 +29,15 @@ class Logexplorer < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/logexplorer/v1.76.0/grafana-logexplorer-app_1.76.0_linux_amd64.tar.gz"
-      sha256 "cb9d15e64114946de59b66ccc65ca54d15e367d15016e7f911c944d25aad3039"
+      url "https://releases.stackgen.com/binaries/logexplorer/v1.77.0/grafana-logexplorer-app_1.77.0_linux_amd64.tar.gz"
+      sha256 "dc0b0e6f15e92c04b42ce36480f4c471074a2be7a192f35f81ef3a712e2fea14"
       define_method(:install) do
         bin.install "logexplorer"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/logexplorer/v1.76.0/grafana-logexplorer-app_1.76.0_linux_arm64.tar.gz"
-      sha256 "d74b58cc8ce9bdafb2ebfe42b58b391b007cfeb29ee29217a62db0486f18c31f"
+      url "https://releases.stackgen.com/binaries/logexplorer/v1.77.0/grafana-logexplorer-app_1.77.0_linux_arm64.tar.gz"
+      sha256 "3ff072d047b778c1170fb8c3426b91cf4d15e5e6fed0db9af3048fcb24cc432b"
       define_method(:install) do
         bin.install "logexplorer"
       end
