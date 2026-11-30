@@ -1,12 +1,12 @@
 {
-    "version": "1.76.0",
+    "version": "1.77.0",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/logexplorer/v1.76.0/grafana-logexplorer-app_1.76.0_windows_amd64.zip",
+            "url": "https://releases.stackgen.com/binaries/logexplorer/v1.77.0/grafana-logexplorer-app_1.77.0_windows_amd64.zip",
             "bin": [
                 "logexplorer.exe"
             ],
-            "hash": "882b480c9479b9bda2ca277ea828e927e6d5d8a933dd42eb7763759eaaa24144"
+            "hash": "6f81a1e6d042774dcf0436f152c0f1ff3b1f1055e584fb8a3d051b8a71bb3c79"
         }
     },
     "homepage": "https://stackgen.com/",
