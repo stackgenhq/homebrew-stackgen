@@ -5,21 +5,21 @@
 class Cce < Formula
   desc "Extract cloud SDK usage from source code with tree-sitter"
   homepage "https://github.com/appcd-dev/cce"
-  version "0.0.69"
+  version "0.0.70"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/cce/v0.0.69/cce_0.0.69_darwin_amd64.tar.gz"
-      sha256 "200042362fac624c7581bec15ab469eb495d54beedde03dbb324ea03cd922f80"
+      url "https://releases.stackgen.com/binaries/cce/v0.0.70/cce_0.0.70_darwin_amd64.tar.gz"
+      sha256 "579c68c4ab2cc27812ed39844e9da4a80ae1766e4d0819634c54319f03579384"
 
       define_method(:install) do
         bin.install "cce"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/cce/v0.0.69/cce_0.0.69_darwin_arm64.tar.gz"
-      sha256 "edee74494c18ee079f9a7d2fd9bad79ae78e46ed7ee930c23177eb340e2bd852"
+      url "https://releases.stackgen.com/binaries/cce/v0.0.70/cce_0.0.70_darwin_arm64.tar.gz"
+      sha256 "41cbc5d33df9394fe0330b3fdc8b2bcab6c09c5728e30313770a263781904ad0"
 
       define_method(:install) do
         bin.install "cce"
@@ -29,15 +29,15 @@ class Cce < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/cce/v0.0.69/cce_0.0.69_linux_amd64.tar.gz"
-      sha256 "62b8da4757e6b2a7b709264400d64f0769e5e7e8aa81ec0224d4f37081a5f7c2"
+      url "https://releases.stackgen.com/binaries/cce/v0.0.70/cce_0.0.70_linux_amd64.tar.gz"
+      sha256 "74d75dde1c7934d27aa581fbf42a9de6a575ff9c4ff391be4f04e7923e80017f"
       define_method(:install) do
         bin.install "cce"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/cce/v0.0.69/cce_0.0.69_linux_arm64.tar.gz"
-      sha256 "6ed7e3755d571ab2c7fc73ab0f84e3e03a085499bfde4e26c82f1a376f2bbeb4"
+      url "https://releases.stackgen.com/binaries/cce/v0.0.70/cce_0.0.70_linux_arm64.tar.gz"
+      sha256 "c0d81496ba918e7f73cddea7b3e9073da5d403427ad5692cbf28c0213e318592"
       define_method(:install) do
         bin.install "cce"
       end
