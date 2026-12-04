@@ -1,0 +1,15 @@
+{
+    "version": "0.1.10",
+    "architecture": {
+        "64bit": {
+            "url": "https://releases.stackgen.com/binaries/genie/v0.1.10/genie_0.1.10_windows_amd64.zip",
+            "bin": [
+                "genie.exe"
+            ],
+            "hash": "d8820707889df9da3932d3c656033c27e3130c97e7110f4025516d2b6ec615bf"
+        }
+    },
+    "homepage": "https://stackgen.com/",
+    "license": "Apache License 2.0",
+    "description": "Generative Infrastructure from Code"
+}
