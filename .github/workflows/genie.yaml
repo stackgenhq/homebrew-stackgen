@@ -8,6 +8,8 @@ on:
     - 'genie.rb'
     - genie/Dockerfile
     - .github/workflows/genie.yaml
+permissions:
+  contents: read
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: stackgenhq/genie
@@ -101,3 +103,84 @@ jobs:
             -t ghcr.io/stackgenhq/genie:${{ needs.build.outputs.version }} \
             ghcr.io/stackgenhq/genie:${{ needs.build.outputs.version }}-amd \
             ghcr.io/stackgenhq/genie:${{ needs.build.outputs.version }}-arm
+
+  # Publish a GitHub release (vX.Y.Z) in this public repo for every stable
+  # Genie formula update. The ACP agent registry
+  # (github.com/agentclientprotocol/registry) reads Genie's versions from this
+  # repo's releases: its hourly bot bumps genie/agent.json to the new tag,
+  # rewrites the releases.stackgen.com archive URLs, and takes each archive's
+  # sha256 from the matching asset attached here. Independent of the image
+  # build above so an image failure never blocks the registry update.
+  #
+  # Only Genie may create bare vX.Y.Z releases in this repo: the registry bot
+  # treats every such release as a Genie version. Other products must use
+  # prefixed tags (for example stackgen-v1.2.3).
+  acp_registry_release:
+    name: Publish release for the ACP registry
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: genie-acp-registry-release
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            genie.rb
+
+      - name: Read Genie version
+        id: version
+        run: |
+          VERSION=$(awk '$1 == "version" {gsub(/"/, "", $2); print $2; exit}' genie.rb)
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::genie.rb version '$VERSION' is not a stable X.Y.Z release"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "TAG=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if the release already exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.TAG }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+            echo "EXISTS=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify release archives
+        if: steps.exists.outputs.EXISTS != 'true'
+        env:
+          TAG: ${{ steps.version.outputs.TAG }}
+        run: |
+          set -euo pipefail
+          BASE="https://releases.stackgen.com/binaries/genie/${TAG}"
+          mkdir -p dist
+          cd dist
+          curl -fsSL --retry 3 -o checksums.txt "$BASE/checksums.txt"
+          # Archives only: the registry runs .tar.gz/.zip, not .deb/.rpm.
+          grep -E '\.(tar\.gz|zip)$' checksums.txt > archives.sha256
+          while read -r _ name; do
+            curl -fsSL --retry 3 -o "$name" "$BASE/$name"
+          done < archives.sha256
+          sha256sum --check --strict archives.sha256
+          rm archives.sha256
+          ls -l
+
+      - name: Create GitHub release
+        if: steps.exists.outputs.EXISTS != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.TAG }}
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Genie $VERSION" \
+            --notes "Genie $VERSION. Install with \`brew install stackgenhq/stackgen/genie\`. The archives are the same files served from https://releases.stackgen.com/binaries/genie/$TAG/ and are attached so ACP clients can verify them by sha256."
