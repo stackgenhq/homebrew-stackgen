@@ -5,21 +5,21 @@
 class Genie < Formula
   desc "Generative Infrastructure from Code"
   homepage "https://stackgen.com/"
-  version "0.1.12"
+  version "0.1.13"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/genie/v0.1.12/genie_0.1.12_darwin_amd64.tar.gz"
-      sha256 "3ad84acd9e4cc01a569c7345af165007d0b52b492e186090c1907eea5ed5f703"
+      url "https://releases.stackgen.com/binaries/genie/v0.1.13/genie_0.1.13_darwin_amd64.tar.gz"
+      sha256 "6d451fe378c1f7d33a454cd6a244ae9eefc209f71427194d9cfc610dd1887617"
 
       def install
         bin.install "genie"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/genie/v0.1.12/genie_0.1.12_darwin_arm64.tar.gz"
-      sha256 "6b7c2dbe8d48a9200922e8ebee8b5ae0627be05a8d0a8539709bb78c400f4e67"
+      url "https://releases.stackgen.com/binaries/genie/v0.1.13/genie_0.1.13_darwin_arm64.tar.gz"
+      sha256 "fd9ef70650059c3a4919a334610db2b84f85b31704ac60bd5a8f835c0d0797d8"
 
       def install
         bin.install "genie"
@@ -29,22 +29,22 @@ class Genie < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/genie/v0.1.12/genie_0.1.12_linux_amd64.tar.gz"
-      sha256 "9d12fe1031490334550258694cd92520e2d952604398120b3bcaba45c58c58fe"
+      url "https://releases.stackgen.com/binaries/genie/v0.1.13/genie_0.1.13_linux_amd64.tar.gz"
+      sha256 "26976f88def583370c0ee2459bd4bd414bbc6c0dc2c3f3edfbcde0f008b44408"
       def install
         bin.install "genie"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/genie/v0.1.12/genie_0.1.12_linux_armv7.tar.gz"
-      sha256 "0a42faee5030f7e2add8f3b0f55b4c9dbdca1c9ceec67a459eb447aad9179530"
+      url "https://releases.stackgen.com/binaries/genie/v0.1.13/genie_0.1.13_linux_armv7.tar.gz"
+      sha256 "6c9f91bd7693915b92d7461f1bb5dd5ad9be572f808a9dd9d0a2b99872f655f3"
       def install
         bin.install "genie"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/genie/v0.1.12/genie_0.1.12_linux_arm64.tar.gz"
-      sha256 "ebd95f2c89127247d2696ad014a0aa8a80231597df7dc4cbf057a853d8d23f08"
+      url "https://releases.stackgen.com/binaries/genie/v0.1.13/genie_0.1.13_linux_arm64.tar.gz"
+      sha256 "2dcbc744a944acc834201ab33b921741273e8673bf94666d85adbde146ac0350"
       def install
         bin.install "genie"
       end
