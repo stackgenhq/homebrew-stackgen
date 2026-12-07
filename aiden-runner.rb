@@ -5,21 +5,21 @@
 class AidenRunner < Formula
   desc "StackGen AI Agent CLI"
   homepage "https://stackgen.com/"
-  version "0.10.0"
+  version "0.10.0-hotfix.1"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0/aiden-runner_0.10.0_darwin_amd64.tar.gz"
-      sha256 "3fbf92012ef0a2b9eaf11b7a4fb1953c05b7013d34a02ec99ef39e8b8a3b5a48"
+      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0-hotfix.1/aiden-runner_0.10.0-hotfix.1_darwin_amd64.tar.gz"
+      sha256 "0f36ccbaa411e6680d6f16236a715310e7668366fc42b8a02b53baf46685d5f2"
 
       define_method(:install) do
         bin.install "aiden-runner"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0/aiden-runner_0.10.0_darwin_arm64.tar.gz"
-      sha256 "f3324de06944621314c2f5c1410b4586004bd02dc0ba5376dd19c91ff4053da6"
+      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0-hotfix.1/aiden-runner_0.10.0-hotfix.1_darwin_arm64.tar.gz"
+      sha256 "96b421896c27814e2aa072a149c463bde85797bf81dba99d6ff29af0576eacc4"
 
       define_method(:install) do
         bin.install "aiden-runner"
@@ -29,15 +29,15 @@ class AidenRunner < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0/aiden-runner_0.10.0_linux_amd64.tar.gz"
-      sha256 "a61ef44266d12742e22374a93c72bf289b1a446ef7b350406ff94071bfb20067"
+      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0-hotfix.1/aiden-runner_0.10.0-hotfix.1_linux_amd64.tar.gz"
+      sha256 "ee6e285d2a69d83eae2a97412952e2f66454f252c6b17cee5c9710e4009dc79f"
       define_method(:install) do
         bin.install "aiden-runner"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0/aiden-runner_0.10.0_linux_arm64.tar.gz"
-      sha256 "9ce14c40dda891cc837f08e773995b3ca85a7a438f6a1c815e722455284b3b4e"
+      url "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0-hotfix.1/aiden-runner_0.10.0-hotfix.1_linux_arm64.tar.gz"
+      sha256 "f3ea0961e1dd4c92ac86f3e386bb8d6490d15b843db7a2865da352f8882d7a14"
       define_method(:install) do
         bin.install "aiden-runner"
       end
