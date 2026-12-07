@@ -1,12 +1,12 @@
 {
-    "version": "0.10.0-hotfix.1",
+    "version": "0.10.2",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/aiden-runner/v0.10.0-hotfix.1/aiden-runner_0.10.0-hotfix.1_windows_amd64.zip",
+            "url": "https://releases.stackgen.com/binaries/aiden-runner/v0.10.2/aiden-runner_0.10.2_windows_amd64.zip",
             "bin": [
                 "aiden-runner.exe"
             ],
-            "hash": "075da53137fec11d17ce14291d4d8c110718d89c73544514265a8a0c2c24922c"
+            "hash": "e6f5684c37951e6b08501f5db788d40300214ad154c53186cf30c7bfb5e43bc8"
         }
     },
     "homepage": "https://stackgen.com/",
