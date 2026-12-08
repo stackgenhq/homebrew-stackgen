@@ -1,12 +1,12 @@
 {
-    "version": "0.10.3",
+    "version": "0.11.0",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/aiden-runner/v0.10.3/aiden-runner_0.10.3_windows_amd64.zip",
+            "url": "https://releases.stackgen.com/binaries/aiden-runner/v0.11.0/aiden-runner_0.11.0_windows_amd64.zip",
             "bin": [
                 "aiden-runner.exe"
             ],
-            "hash": "e80bf8542fad1831fd7a030ff7b6977043afb69d64bdcd322e3e07495cbdccf0"
+            "hash": "1303c311cdc9f256aefca9a3c7085890f7ef0571a4f0ccd9db2294a976520e3a"
         }
     },
     "homepage": "https://stackgen.com/",
