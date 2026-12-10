@@ -5,21 +5,21 @@
 class Stackgen < Formula
   desc "Generative Infrastructure from Code"
   homepage "https://stackgen.com/"
-  version "0.83.3"
+  version "0.83.4"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.3/stackgen-cli_0.83.3_darwin_amd64.tar.gz"
-      sha256 "18dcd06f371e922adac7f48a352f4be0a5d64b831b8ed0fcfc85f554db8f779d"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.4/stackgen-cli_0.83.4_darwin_amd64.tar.gz"
+      sha256 "9217cc65ff6a3e5385e877af6776fc71ed7b873f56dc64e41f9903ad27cc67de"
 
       define_method(:install) do
         bin.install "stackgen"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.3/stackgen-cli_0.83.3_darwin_arm64.tar.gz"
-      sha256 "fa801e0ea42f2197857751259f573148acbb425b220253ae49686bfba83ddca0"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.4/stackgen-cli_0.83.4_darwin_arm64.tar.gz"
+      sha256 "d80745f9ca958885db93a2958b56ccf09bd12249837d3233324ee0f4be28743e"
 
       define_method(:install) do
         bin.install "stackgen"
@@ -29,15 +29,15 @@ class Stackgen < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.3/stackgen-cli_0.83.3_linux_amd64.tar.gz"
-      sha256 "d5ce7eef1b49eb10c947924017863fbe5c863f5021918229489874ddb2bc8b8b"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.4/stackgen-cli_0.83.4_linux_amd64.tar.gz"
+      sha256 "43cb63a1412e1bb3d57ee3c3ee5b6f7f25c1f2326570d163eb8a1ac1c127d11e"
       define_method(:install) do
         bin.install "stackgen"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.3/stackgen-cli_0.83.3_linux_arm64.tar.gz"
-      sha256 "5bb0dfd06111589bd53b8879f6168abc9021a63bc88fca219f20cd514c77e092"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.4/stackgen-cli_0.83.4_linux_arm64.tar.gz"
+      sha256 "361af7e3557323d61ac1be43d2cc7e2b4a22d6bda014e670ffa763e780315857"
       define_method(:install) do
         bin.install "stackgen"
       end
