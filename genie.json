@@ -1,12 +1,12 @@
 {
-    "version": "0.1.25",
+    "version": "0.1.26",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/genie/v0.1.25/genie_0.1.25_windows_amd64.zip",
+            "url": "https://releases.stackgen.com/binaries/genie/v0.1.26/genie_0.1.26_windows_amd64.zip",
             "bin": [
                 "genie.exe"
             ],
-            "hash": "d2de8a65e8b052573db1403bd5ac31eeb341969bfe7231e481141e227fe82c98"
+            "hash": "dcddc6a2ab80c6170cafae1ba4a6cfc599bd6f19c2f1a15981f1fd9c76fa6d41"
         }
     },
     "homepage": "https://stackgen.com/",
