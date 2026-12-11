@@ -1,12 +1,12 @@
 {
-    "version": "0.83.4",
+    "version": "0.83.5",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.4/stackgen-cli_0.83.4_windows_amd64.zip",
+            "url": "https://releases.stackgen.com/binaries/stackgen-cli/v0.83.5/stackgen-cli_0.83.5_windows_amd64.zip",
             "bin": [
                 "stackgen.exe"
             ],
-            "hash": "509f12061cf75f75397c389f5c9082ba2091c8e1f58d59b43ff68113eabcf988"
+            "hash": "55efd46e8a0e6d7a21b9c9444e7f7b3bdae2e5cc3b6dc95f65330da2bcc54e3e"
         }
     },
     "homepage": "https://stackgen.com/",
