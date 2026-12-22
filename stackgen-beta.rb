@@ -5,21 +5,21 @@
 class StackgenBeta < Formula
   desc "Generative Infrastructure from Code"
   homepage "https://stackgen.com/"
-  version "0.83.3-rc.7"
+  version "0.83.7-rc.1"
   license "Apache License 2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_darwin_amd64.tar.gz"
-      sha256 "7907a86f4ca11d12c3fd3489ab7de9b49e6c3183bd39aa22851dd1f723158449"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_darwin_amd64.tar.gz"
+      sha256 "fbd8e52b4886681869ad04efeb2f01c7cdc7851ceb2ddaec32fb21435bc4bb15"
 
       define_method(:install) do
         bin.install "stackgen-beta"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_darwin_arm64.tar.gz"
-      sha256 "cc940eccee9b4a4a3723c3b6c504ac0657ac19d2ee95239ab8a2b6f95005126f"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_darwin_arm64.tar.gz"
+      sha256 "921ba623ae47b1f4eb9b184b128fb67f3129d3a50bb6101587fe3e640d6824b2"
 
       define_method(:install) do
         bin.install "stackgen-beta"
@@ -29,15 +29,15 @@ class StackgenBeta < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_linux_amd64.tar.gz"
-      sha256 "7b5175fe8d173637c33c5f2c29b87980ec8b67c55036d973aedd3194b4b45686"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_linux_amd64.tar.gz"
+      sha256 "c5386a63fbd3ce39ddfdb0bb6705d1c9c6cd0bfee8cb582b66788575d879a04b"
       define_method(:install) do
         bin.install "stackgen-beta"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_linux_arm64.tar.gz"
-      sha256 "8475e8d925a8315169fc05b2543d8ae09110f9cb287665e070953576b273086d"
+      url "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_linux_arm64.tar.gz"
+      sha256 "98e1e86ba624ea60efbb7b83a5c605905825e8ed5beccb48350effa853136831"
       define_method(:install) do
         bin.install "stackgen-beta"
       end
