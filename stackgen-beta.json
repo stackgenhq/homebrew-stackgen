@@ -1,19 +1,19 @@
 {
-    "version": "0.83.3-rc.7",
+    "version": "0.83.7-rc.1",
     "architecture": {
         "64bit": {
-            "url": "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_windows_amd64.tar.gz",
+            "url": "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_windows_amd64.tar.gz",
             "bin": [
                 "stackgen-beta.exe"
             ],
-            "hash": "2d509bfbec02cd1d8ab911492a00b58276df9a06f453c635ab047ceb34afaa91"
+            "hash": "54e891847148d070e58d2a7164a36cef2fcb8ceb1e0f69e30c41851f50f4db0d"
         },
         "arm64": {
-            "url": "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.3-rc.7/stackgen-beta_0.83.3-rc.7_windows_arm64.tar.gz",
+            "url": "https://releases.stackgen.com/binaries/stackgen-cli/rc/v0.83.7-rc.1/stackgen-beta_0.83.7-rc.1_windows_arm64.tar.gz",
             "bin": [
                 "stackgen-beta.exe"
             ],
-            "hash": "aba085a21c3695257bdef6e8f0048ad4fe70b0e7a8ed0a4735c6e11b935a6ed8"
+            "hash": "61b36042968027a0dc6a44d60ab0b6fad5fe805f722f6bd1db5849a903d92e05"
         }
     },
     "homepage": "https://stackgen.com/",
