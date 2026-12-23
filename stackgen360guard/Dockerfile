@@ -1,4 +1,4 @@
-FROM alpine:3.22 AS download_binary
+FROM alpine:3.24 AS download_binary
 
 ARG STACKGEN360GUARD_VERSION
 ARG TARGETOS
@@ -18,9 +18,11 @@ RUN set -eu; \
     tar -xzf "$archive" stackgen360guard; \
     chmod +x stackgen360guard
 
-FROM alpine:3.22
+FROM alpine:3.24
 
-RUN apk add --no-cache ca-certificates && \
+# Upgrade first: the base image can ship older packages (e.g. OpenSSL) than the Alpine repo.
+RUN apk upgrade --no-cache && \
+    apk add --no-cache ca-certificates && \
     addgroup -S stackgen && \
     adduser -S stackgen -G stackgen -u 1000 -h /home/stackgen
 
