@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG STACKGEN_VERSION
 ARG TARGETOS
@@ -16,7 +16,7 @@ RUN wget -O stackgen.tar.gz \
 
 FROM ghcr.io/opentofu/opentofu:minimal AS tofu
 
-FROM alpine:latest
+FROM alpine:3.25
 
 RUN apk update && \
     apk add --no-cache ca-certificates && \

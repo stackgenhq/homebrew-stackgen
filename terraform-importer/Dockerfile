@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG TERRAFORM_IMPORTER_VERSION
 ARG TARGETOS
@@ -14,7 +14,7 @@ RUN wget -O terraform-importer.tar.gz \
     tar -xzf terraform-importer.tar.gz && \
     mv terraform-importer /tmp/terraform-importer
 
-FROM alpine:latest
+FROM alpine:3.25
 
 # Upgrade first: the base image can ship older packages (e.g. OpenSSL) than the Alpine repo.
 RUN apk update && \

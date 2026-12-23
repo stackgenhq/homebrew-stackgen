@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG CLOUD2CODE_VERSION
 ARG TARGETOS
@@ -14,7 +14,7 @@ RUN wget -O cloud2code.tar.gz \
     tar -xzf cloud2code.tar.gz && \
     mv cloud2code /tmp/cloud2code
 
-FROM alpine:latest
+FROM alpine:3.25
 
 RUN apk update && \
     apk add --no-cache ca-certificates && \
