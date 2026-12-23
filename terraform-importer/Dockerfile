@@ -16,7 +16,9 @@ RUN wget -O terraform-importer.tar.gz \
 
 FROM alpine:latest
 
+# Upgrade first: the base image can ship older packages (e.g. OpenSSL) than the Alpine repo.
 RUN apk update && \
+    apk upgrade --no-cache && \
     apk add --no-cache ca-certificates && \
     rm -rf /var/cache/apk/* && \
     addgroup -S stackgen && adduser -S stackgen -G stackgen -u 1000 -h /home/stackgen
