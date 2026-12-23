@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG AIDEN_RUNNER_VERSION
 ARG TARGETOS
@@ -17,7 +17,7 @@ RUN URL="https://releases.stackgen.com/binaries/aiden-runner/v${AIDEN_RUNNER_VER
     chmod +x /tmp/aiden-runner && \
     rm -f aiden-runner.tar.gz
 
-FROM alpine:latest
+FROM alpine:3.25
 
 RUN apk update && \
     apk add --no-cache ca-certificates && \

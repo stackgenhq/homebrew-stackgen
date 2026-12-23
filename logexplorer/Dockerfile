@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG LOGEXPLORER_VERSION
 ARG TARGETOS
@@ -14,7 +14,7 @@ RUN wget -O logexplorer.tar.gz \
     tar -xzf logexplorer.tar.gz && \
     mv logexplorer /tmp/logexplorer
 
-FROM alpine:latest
+FROM alpine:3.25
 
 RUN apk update && \
     apk add --no-cache ca-certificates && \

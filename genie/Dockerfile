@@ -1,4 +1,4 @@
-FROM alpine AS download_binary
+FROM alpine:3.25 AS download_binary
 
 ARG GENIE_VERSION
 ARG TARGETOS
@@ -17,7 +17,7 @@ RUN URL="https://releases.stackgen.com/binaries/genie/v${GENIE_VERSION}/genie_${
     chmod +x /tmp/genie && \
     rm -f genie.tar.gz
 
-FROM alpine:latest
+FROM alpine:3.25
 
 RUN apk update && \
     apk add --no-cache ca-certificates && \
